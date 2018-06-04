@@ -2,26 +2,11 @@
 
 解析规则：
 
-+ 名称匹配默认为驼峰(Java Field)与下划线(SQL Column)
-
-+ 使用@Column注解中name属性指定SQL Column
-
 + 使用@Column注解中insertable和updateable属性指定 不需要SQL构建的字段
 
-类型处理:
+匹配规则与类型处理:
 
-+ Boolean-->BooleanTypeHandler
-
-+ Enum默认为EnumTypeHandler
-  使用@Enumerated(EnumType.ORDINAL) 指定为 EnumOrdinalTypeHandler
-
-+ Enum实现ICodeEnum接口实现自定义枚举值
-
-  使用@CodeEnum(CodeType.INT) 指定为 IntCodeEnumTypeHandler
-
-  或@CodeEnum(CodeType.STRING) 指定为 StringCodeEnumTypeHandler
-
-+ @CodeEnum 优先级 高于 @Enumerated
+与ResultTypePlugin规则相同。
 
 #### InsertDefinition:
 
