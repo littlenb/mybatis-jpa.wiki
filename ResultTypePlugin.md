@@ -9,6 +9,7 @@
     <!-- default : false -->
     <setting name="mapUnderscoreToCamelCase" value="true" />
 </settings>
+```
 
 + 使用@Column注解中name属性指定SQL Column
 
