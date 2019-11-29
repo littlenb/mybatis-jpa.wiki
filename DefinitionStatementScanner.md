@@ -49,9 +49,7 @@ public class DefinitionStatementInit {
 Mapper
 
 ```Java
-@Mapper
-@Repository
-public interface UserUpdateMapper {
+public interface IBaseMapper<T> {
 
     @InsertDefinition
     int insert(T t);
