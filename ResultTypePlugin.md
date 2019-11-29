@@ -1,19 +1,22 @@
 映射规则：
 
-+ 名称匹配默认与mybatis全局配置一致
++ 使用@Transient注解标记非持久化字段(不需要结果集映射的字段)
 
-  可以在mybatis全局配置文件中，开启驼峰(Java Field)与下划线(SQL Column)的匹配规则.
++ 使用@Table注解中name属性指定DB Table
+
++ 使用@Column注解中name属性指定DB Column
+
++ 默认名称匹配规则
 
 ```xml
-<settings>
-    <!-- default : false -->
-    <setting name="mapUnderscoreToCamelCase" value="true" />
-</settings>
+    MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
+    // 驼峰(JavaBean)转下划线(DB)
+    conf.setCamelToUnderline(true);
+    // DB表名小写
+    conf.setTableCaseMode(Constant.LOWER_CASE_MODE);
+    // DB列名小写
+    conf.setColumnCaseMode(Constant.LOWER_CASE_MODE);
 ```
-
-+ 使用@Column注解中name属性指定SQL Column
-
-+ 使用@Transient注解标记非持久化字段(不需要结果集映射的字段)
 
 类型处理:
 
@@ -51,11 +54,13 @@ mybatis.xml
 JavaBean
 
 ```JAVA
+package com.littlenb.mybatisjpa.demo.model;
+
 @Entity
 public class UserArchive {// <resultMap id="xxx" type="userArchive">
 
     @Id
-    private Long userId;// <id property="id" column="user_id" />
+    private Long id;// <id property="id" column="id" />
                            
     /** 默认驼峰与下划线转换 */
     private String userName;// <result property="username" column="user_name"/>
@@ -78,7 +83,7 @@ mapper.xml
 
 ```xml
 <!-- in xml,declare the resultType -->
-<select id="selectById" resultType="userArchive">
-	SELECT * FROM t_sys_user_archive WHERE user_id = #{userId}
+<select id="selectById" resultType="com.littlenb.mybatisjpa.demo.model.UserArchive">
+	SELECT * FROM t_sys_user_archive WHERE id = #{id}
 </select>
 ```
