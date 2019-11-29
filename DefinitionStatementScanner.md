@@ -10,11 +10,11 @@
 
 #### InsertDefinition:
 
-+ selective: 默认值false(处理null属性)
++ strategy: 默认值SelectorStrategy.NONE(处理null属性)
 
 #### updateDefinition:
 
-+ selective: 默认值false(处理null属性)
++ strategy: 默认值SelectorStrategy.NONE(处理null属性)
 
 + where: SQL condition
 
@@ -31,6 +31,11 @@ public class DefinitionStatementInit {
 
     @PostConstruct
     public void init() {
+        MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
+        conf.setCamelToUnderline(true);// 驼峰转下划线
+        conf.setTableCaseMode(Constant.UPPER_CASE_MODE);// 表名 大写
+        conf.setColumnCaseMode(Constant.UPPER_CASE_MODE);// Column 大写
+
         Configuration configuration = sqlSessionFactory.getConfiguration();
         StatementBuildable statementBuildable = new DefinitionStatementBuilder(configuration);
         DefinitionStatementScanner.Builder builder = new DefinitionStatementScanner.Builder();
@@ -48,10 +53,22 @@ Mapper
 @Repository
 public interface UserUpdateMapper {
 
-    @InsertDefinition(selective = true)
-    int insert(User user);
+    @InsertDefinition
+    int insert(T t);
 
-    @UpdateDefinition(selective = true, where = " user_id = #{userId}")
-    int updateById(User user);
+    @InsertDefinition(strategy = SelectorStrategy.IGNORE_NULL)
+    int insertIgnoreNull(T t);
+
+    @InsertDefinition(strategy = SelectorStrategy.CERTAIN)
+    int insertCertain(Certainty<T> certainty);
+
+    @UpdateDefinition
+    int updateById(T t);
+
+    @UpdateDefinition(strategy = SelectorStrategy.IGNORE_NULL)
+    int updateByIdIgnoreNull(T t);
+
+    @UpdateDefinition(strategy = SelectorStrategy.CERTAIN, where = " id= #{entity.id}")
+    int updateByIdCertain(Certainty<T> certainty);
 }
 ```
