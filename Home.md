@@ -6,6 +6,14 @@ v2.1.0：在v2.0.1基础上，增加SQL构建，InsertDefinition|UpdateDifinitio
 
 v2.1.1：增加自定义枚举值，ICodeEnum,@CodeEnum,IntCodeEnumTypeHandler,StringCodeEnumTypeHandler
 
+v2.1.4：增加对KeyGenerator的支持，GenerationType.AUTO & GenerationType.IDENTITY
+
+v2.2.0：增加SQL构建对继承的支持，代码优化
+
+V2.3.0：增加sql表名和sql列名转化的自定义配置，是否驼峰转下划线，大写或小写
+
+v2.4.0：增加批量插入的SQL构建
+
 1.2 工作模式
 
 1.)mybatis-jpa 是基于Mybatis的增强插件,没有对依赖包(源代码)造成污染.
