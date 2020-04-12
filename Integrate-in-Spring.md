@@ -10,9 +10,8 @@ public class MybatisJpaInitializer {
   public void init() {
     // 全局配置
     MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
-    conf.setCamelToUnderline(true);
-    conf.setTableCaseMode(Constant.LOWER_CASE_MODE);
-    conf.setColumnCaseMode(Constant.LOWER_CASE_MODE);
+    conf.setTableNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
+    conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
 
     Configuration configuration = sqlSessionFactory.getConfiguration();
     // default IdentityKeyGenerator
