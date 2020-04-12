@@ -10,12 +10,10 @@
 
 ```xml
     MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
-    // 驼峰(JavaBean)转下划线(DB)
-    conf.setCamelToUnderline(true);
-    // DB表名小写
-    conf.setTableCaseMode(Constant.LOWER_CASE_MODE);
-    // DB列名小写
-    conf.setColumnCaseMode(Constant.LOWER_CASE_MODE);
+    // DB表名 下划线小写
+    conf.setTableNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
+    // DB列名 下划线小写
+    conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
 ```
 
 类型处理:
