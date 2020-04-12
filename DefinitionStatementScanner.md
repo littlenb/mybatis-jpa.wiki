@@ -32,9 +32,10 @@ public class DefinitionStatementInit {
     @PostConstruct
     public void init() {
         MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
-        conf.setCamelToUnderline(true);// 驼峰转下划线
-        conf.setTableCaseMode(Constant.UPPER_CASE_MODE);// 表名 大写
-        conf.setColumnCaseMode(Constant.UPPER_CASE_MODE);// Column 大写
+        // 表名 下划线 小写
+        conf.setTableNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
+        // 列名 下划线 小写
+        conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
 
         Configuration configuration = sqlSessionFactory.getConfiguration();
         StatementBuildable statementBuildable = new DefinitionStatementBuilder(configuration);
