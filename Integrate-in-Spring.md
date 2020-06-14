@@ -30,7 +30,7 @@ public class MybatisJpaInitializer {
         // 自动构建SQL 扫描
         AnnotationStatementScanner annotationStatementScanner = new AnnotationStatementScanner.Builder()
                 .configuration(configuration)
-                .basePackages(new String[]{"com.suntek.archive.mapper"})
+                .basePackages(new String[]{"com.mybatis.jpa.mapper"})
                 .annotationStatementRegistry(AnnotationStatementRegistry.getDefaultRegistry()).build();
         annotationStatementScanner.scan();
         return annotationStatementScanner;
