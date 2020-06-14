@@ -18,35 +18,6 @@
 
 + where: SQL condition
 
-e.g.
-
-Spring 容器初始化完成后执行
-
-```java
-@Service
-public class DefinitionStatementInit {
-
-    @Autowired
-    private SqlSessionFactory sqlSessionFactory;
-
-    @PostConstruct
-    public void init() {
-        MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
-        // 表名 下划线 小写
-        conf.setTableNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
-        // 列名 下划线 小写
-        conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
-
-        Configuration configuration = sqlSessionFactory.getConfiguration();
-        StatementBuildable statementBuildable = new DefinitionStatementBuilder(configuration);
-        DefinitionStatementScanner.Builder builder = new DefinitionStatementScanner.Builder();
-        DefinitionStatementScanner definitionStatementScanner = builder.configuration(configuration).basePackages(new String[]{"com.mybatis.jpa.mapper"})
-                .statementBuilder(statementBuildable).build();
-        definitionStatementScanner.scan();
-    }
-}
-```
-
 Mapper
 
 ```Java
