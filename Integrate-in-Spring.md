@@ -3,29 +3,38 @@
 @Component
 public class MybatisJpaInitializer {
 
-  @Autowired
-  private SqlSessionFactory sqlSessionFactory;
-
-  @PostConstruct
-  public void init() {
+  @Bean
+  public AnnotationStatementScanner annotationStatementScanner(SqlSessionFactory sqlSessionFactory) {
     // 全局配置
     MybatisJapConfiguration conf = MybatisJapConfiguration.getInstance();
     conf.setTableNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
-    conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES);
+    conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
 
-    Configuration configuration = sqlSessionFactory.getConfiguration();
-    // default IdentityKeyGenerator
-    KeyGenerator keyGenerator = new IdentityKeyGenerator(new MyIdGenerator());
-    configuration.addKeyGenerator(Constant.DEFAULT_KEY_GENERATOR, keyGenerator);
-    
-    // 自动构建SQL 扫描
-    AnnotationStatementScanner annotationStatementScanner = new AnnotationStatementScanner.Builder()
-        .configuration(configuration)
-        .basePackages(new String[]{"com.littlenb.mybatisjpa.demo.mapper"})
-        .annotationStatementRegistry(AnnotationStatementRegistry.getDefaultRegistry()).build();
-    annotationStatementScanner.scan();
-  }
+        org.apache.ibatis.session.Configuration configuration = sqlSessionFactory.getConfiguration();
+        KeyGenerator keyGenerator = new IdentityKeyGenerator(new IdGenerator() {
+            @Override
+            public Object nextId() {
+                return IDGeneratorUtil.getLongId();
+            }
 
+            @Override
+            public Object[] nextSegment(int i) {
+                Object[] array = new Object[i];
+                for (int j = 0; j < i; j++) {
+                    array[j] = IDGeneratorUtil.getLongId();
+                }
+                return array;
+            }
+        });
+        configuration.addKeyGenerator(Constant.DEFAULT_KEY_GENERATOR, keyGenerator);
+        // 自动构建SQL 扫描
+        AnnotationStatementScanner annotationStatementScanner = new AnnotationStatementScanner.Builder()
+                .configuration(configuration)
+                .basePackages(new String[]{"com.suntek.archive.mapper"})
+                .annotationStatementRegistry(AnnotationStatementRegistry.getDefaultRegistry()).build();
+        annotationStatementScanner.scan();
+        return annotationStatementScanner;
+    }
 }
 ```
 
