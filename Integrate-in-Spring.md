@@ -11,21 +11,7 @@ public class MybatisJpaInitializer {
     conf.setColumnNamingStrategy(NamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
 
         org.apache.ibatis.session.Configuration configuration = sqlSessionFactory.getConfiguration();
-        KeyGenerator keyGenerator = new IdentityKeyGenerator(new IdGenerator() {
-            @Override
-            public Object nextId() {
-                return IDGeneratorUtil.getLongId();
-            }
-
-            @Override
-            public Object[] nextSegment(int i) {
-                Object[] array = new Object[i];
-                for (int j = 0; j < i; j++) {
-                    array[j] = IDGeneratorUtil.getLongId();
-                }
-                return array;
-            }
-        });
+        KeyGenerator keyGenerator = new MyIdGenerator();
         configuration.addKeyGenerator(Constant.DEFAULT_KEY_GENERATOR, keyGenerator);
         // 自动构建SQL 扫描
         AnnotationStatementScanner annotationStatementScanner = new AnnotationStatementScanner.Builder()
